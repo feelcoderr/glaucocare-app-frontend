@@ -85,8 +85,8 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
 
   const handleRetakeAssessment = async () => {
     Alert.alert(
-      'Retake Assessment',
-      'Starting a new assessment will replace your previous results. Continue?',
+      'Retake Awareness Check',
+      'Starting a new check will replace your previous responses. Continue?',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -131,7 +131,7 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
           <TouchableOpacity onPress={() => navigation.replace('Settings')}>
             <Ionicons name="chevron-back" size={24} color={colors.textPrimary} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Eye Health Score</Text>
+          <Text style={styles.headerTitle}>Eye Health Awareness Check</Text>
           <View style={{ width: 24 }} />
         </View>
 
@@ -151,9 +151,9 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
               consult qualified healthcare professionals for medical advice.
             </Text>
           </View>
-          <Text style={styles.resultsTitle}>Eye Score</Text>
+          <Text style={styles.resultsTitle}>Suggestions</Text>
           <Text style={styles.resultsSubtitle}>
-            You completed your eye health score on{' '}
+            You completed your assesment on{' '}
             {new Date(latestResult.createdAt).toLocaleDateString('en-US', {
               month: 'long',
               day: 'numeric',
@@ -162,18 +162,18 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
           </Text>
 
           {/* Risk Level Badge */}
-          <View style={[styles.riskBadge, getRiskStyle(latestResult.riskLevel)]}>
+          {/* <View style={[styles.riskBadge, getRiskStyle(latestResult.riskLevel)]}>
             <Text style={styles.riskLabel}>Risk Level</Text>
             <Text style={styles.riskValue}>{latestResult.riskLevel || 'Unknown'}</Text>
-          </View>
+          </View> */}
 
           {/* Score */}
-          {latestResult.score !== undefined && (
+          {/* {latestResult.score !== undefined && (
             <View style={styles.scoreCard}>
               <Text style={styles.scoreLabel}>Risk Score</Text>
               <Text style={styles.scoreValue}>{latestResult.score}/18</Text>
             </View>
-          )}
+          )} */}
 
           {/* Actions */}
           <View style={styles.resultsActions}>
@@ -307,7 +307,7 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
     // Save current answer before submitting
     saveCurrentAnswer();
 
-    Alert.alert('Submit', 'Are you sure you want to submit and get your eye health score?', [
+    Alert.alert('Submit', 'Are you sure you want to submit your eye health awareness responses?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Submit',
@@ -368,7 +368,7 @@ const EyeHealthAssessmentScreen = ({ navigation }) => {
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="chevron-back" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Eye Health Score</Text>
+        <Text style={styles.headerTitle}>Eye Health Awareness Check</Text>
         <TouchableOpacity onPress={handleSkip}>
           <Text style={styles.saveText}>Save</Text>
         </TouchableOpacity>

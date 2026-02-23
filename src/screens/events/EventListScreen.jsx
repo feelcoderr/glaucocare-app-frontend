@@ -24,9 +24,9 @@ const EventListScreen = ({ navigation }) => {
   const { events, isLoading, filters } = useSelector((state) => state.event);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('Free');
+  const [activeFilter, setActiveFilter] = useState('All');
 
-  const filterOptions = ['Free', 'All', 'Recent', 'Location', 'Registered'];
+  const filterOptions = ['All', 'Recent', 'Location', 'Registered'];
 
   useEffect(() => {
     dispatch(fetchEvents({ ...filters, upcoming: true }));

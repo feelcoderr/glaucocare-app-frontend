@@ -44,24 +44,24 @@ const AssessmentResultScreen = ({ navigation }) => {
     switch (riskLevel) {
       case 'high':
         return {
-          primary: '#EF4444',
-          secondary: '#FEE2E2',
-          gradient: ['#EF4444', '#DC2626'],
-          icon: 'alert-circle',
+          primary: '#2980B9',
+          secondary: '#EBF5FB',
+          gradient: ['#2980B9', '#1A6FA3'],
+          icon: 'information-circle-outline', // calm info icon, not alert
         };
       case 'moderate':
         return {
-          primary: '#F59E0B',
-          secondary: '#FEF3C7',
-          gradient: ['#F59E0B', '#D97706'],
-          icon: 'warning',
+          primary: '#27AE60',
+          secondary: '#EAFAF1',
+          gradient: ['#27AE60', '#1E8449'],
+          icon: 'checkmark-circle-outline',
         };
       default:
         return {
-          primary: '#10B981',
-          secondary: '#D1FAE5',
-          gradient: ['#10B981', '#059669'],
-          icon: 'checkmark-circle',
+          primary: '#1E8449',
+          secondary: '#EAFAF1',
+          gradient: ['#1E8449', '#196F3D'],
+          icon: 'checkmark-circle-outline',
         };
     }
   };
@@ -69,22 +69,22 @@ const AssessmentResultScreen = ({ navigation }) => {
   const getRiskTitle = () => {
     switch (riskLevel) {
       case 'high':
-        return 'High Risk Detected';
+        return 'Several Points to Discuss';
       case 'moderate':
-        return 'Moderate Risk';
+        return 'A Few Points to Note';
       default:
-        return 'Low Risk - Great!';
+        return 'Good Awareness';
     }
   };
 
   const getRiskMessage = () => {
     switch (riskLevel) {
       case 'high':
-        return 'Your assessment indicates a higher risk for eye health issues. We recommend consulting with an eye care professional soon.';
+        return 'Your responses highlight several factors worth discussing with your eye doctor at your next check-up. This is for awareness only and does not indicate a diagnosis.';
       case 'moderate':
-        return 'Your assessment shows some concerns. Following the recommendations below can help maintain your eye health.';
+        return 'Your responses note a few points that are good to mention to your eye care professional. Continue with regular eye check-ups.';
       default:
-        return 'Your eye health appears to be in good condition. Continue following the recommendations to maintain it.';
+        return 'Your responses suggest good eye health awareness. Keep up with regular eye check-ups as recommended by your doctor.';
     }
   };
 
@@ -116,20 +116,21 @@ const AssessmentResultScreen = ({ navigation }) => {
             </View>
             <Text style={styles.headerTitle}>{getRiskTitle()}</Text>
             <View style={styles.scoreContainer}>
-              <Text style={styles.scoreLabel}>Risk Score</Text>
-              <Text style={styles.scoreValue}>{riskScore}/18</Text>
+              <Text style={styles.scoreLabel}>Awareness Summary</Text>
+              <Text style={styles.scoreSubLabel}>For personal reference only</Text>
             </View>
           </LinearGradient>
         </Animated.View>
 
         <View style={styles.disclaimerCard}>
           <View style={styles.disclaimerHeader}>
-            <Ionicons name="information-circle-outline" size={20} color="#F59E0B" />
-            <Text style={styles.disclaimerTitle}>Medical Disclaimer</Text>
+            <Ionicons name="information-circle-outline" size={20} color="#2980B9" />
+            <Text style={styles.disclaimerTitle}>Important Notice</Text>
           </View>
           <Text style={styles.disclaimerText}>
-            This app does NOT diagnose, treat, cure, or prevent any medical condition. Always
-            consult qualified healthcare professionals for medical advice.
+            This questionnaire is for awareness purposes only and has no diagnostic value. It does
+            not assess, predict, or indicate actual eye health status or glaucoma risk. Always
+            consult a qualified ophthalmologist for proper eye examination and medical advice.
           </Text>
         </View>
 
@@ -166,64 +167,6 @@ const AssessmentResultScreen = ({ navigation }) => {
             )}
           </View>
         </View>
-
-        {/* Next Steps Section */}
-        {/* <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Ionicons name="compass-outline" size={24} color={colors.primaryDark} />
-            <Text style={styles.sectionTitle}>Next Steps</Text>
-          </View>
-
-          <View style={styles.nextStepsContainer}>
-            <TouchableOpacity
-              style={styles.nextStepCard}
-              onPress={() => {
-                dispatch(clearAnswers());
-                navigation.replace('DoctorList');
-              }}>
-              <View style={[styles.nextStepIcon, { backgroundColor: '#E3F2FD' }]}>
-                <Ionicons name="people-outline" size={24} color={colors.primaryDark} />
-              </View>
-              <View style={styles.nextStepContent}>
-                <Text style={styles.nextStepTitle}>Find a Doctor</Text>
-                <Text style={styles.nextStepDescription}>Connect with eye care specialists</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.nextStepCard}
-              onPress={() => {
-                dispatch(clearAnswers());
-                navigation.replace('BlogTab');
-              }}>
-              <View style={[styles.nextStepIcon, { backgroundColor: '#FEF3C7' }]}>
-                <Ionicons name="book-outline" size={24} color="#F59E0B" />
-              </View>
-              <View style={styles.nextStepContent}>
-                <Text style={styles.nextStepTitle}>Learn More</Text>
-                <Text style={styles.nextStepDescription}>Read articles about eye health</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.nextStepCard}
-              onPress={() => {
-                dispatch(clearAnswers());
-                navigation.replace('ExerciseList');
-              }}>
-              <View style={[styles.nextStepIcon, { backgroundColor: '#D1FAE5' }]}>
-                <Ionicons name="fitness-outline" size={24} color="#10B981" />
-              </View>
-              <View style={styles.nextStepContent}>
-                <Text style={styles.nextStepTitle}>Eye Exercises</Text>
-                <Text style={styles.nextStepDescription}>Practice daily eye exercises</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-            </TouchableOpacity>
-          </View>
-        </View> */}
 
         <View style={{ height: 40 }} />
       </ScrollView>
@@ -465,6 +408,12 @@ const styles = StyleSheet.create({
     color: '#78350F',
     fontFamily: 'Poppins_400Regular',
     lineHeight: 20,
+  },
+  scoreSubLabel: {
+    fontSize: 12,
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 2,
+    fontStyle: 'italic',
   },
 });
 

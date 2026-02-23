@@ -168,7 +168,7 @@ const SettingsScreen = ({ navigation }) => {
           {renderSettingItem('time-outline', 'Glaucoma Guide', () =>
             navigation.navigate('GlaucomaGuide', { slug: 'glaucoma-guide' })
           )}
-          {renderSettingItem('clipboard-outline', 'Eye Health Score', () =>
+          {renderSettingItem('clipboard-outline', 'Health Awareness Check', () =>
             navigation.navigate('EyeHealthAssessment')
           )}
           {renderSettingItem('document-text', 'My document', () =>

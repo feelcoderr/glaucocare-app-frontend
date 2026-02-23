@@ -207,83 +207,26 @@ const LoginScreen = ({ navigation }) => {
     checkAuthMethods();
   }, []);
 
-  // Handle Google Sign-In Response
-  useEffect(() => {
-    if (response?.type === 'success') {
-      processGoogleLogin(response);
-    }
-
-    if (response?.type === 'error') {
-      Alert.alert('Google Sign-In Failed', response.error?.message);
-    }
-  }, [response]);
-
-  const processGoogleLogin = async (response) => {
-    try {
-      const { accessToken } = response.authentication;
-
-      const userInfoResponse = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      const userInfo = await userInfoResponse.json();
-
-      const { id, email, name, picture } = userInfo;
-
-      await dispatch(
-        googleLogin({
-          googleId: id,
-          email,
-          fullname: name,
-          profilePicture: picture,
-        })
-      ).unwrap();
-
-      console.log('✅ Google Login Successful');
-    } catch (error) {
-      if (error.statusCode === 403 || error.message?.toLowerCase().includes('deactivated')) {
-        Alert.alert(
-          'Account Deactivated',
-          'Your account has been deactivated. Please contact support.'
-        );
-      } else {
-        Alert.alert('Error', error.message || 'Google Sign-In failed');
-      }
-    }
-  };
-
-  // const handleGooglePress = async () => {
-  //   try {
-  //     console.log('🔐 Google Sign-In Button Pressed');
-
-  //     if (!request) {
-  //       Alert.alert('Error', 'Google Sign-In is not ready. Please try again.');
-  //       return;
-  //     }
-
-  //     console.log('🔐 Opening Google Sign-In');
-  //     await promptAsync();
-  //   } catch (error) {
-  //     console.error('❌ Google Sign-In Error:', error);
-  //     Alert.alert('Error', 'Failed to sign in with Google');
-  //   }
-  // };
-
   const handleGooglePress = async () => {
     const result = await handleGoogleSignIn();
 
     if (!result.success) {
-      Alert.alert('Google Login Failed', result.error);
+      Alert.alert('Login Failed', result.error);
       return;
     }
 
+    const { id, email, name, photo } = result.user;
+
     await dispatch(
       googleLogin({
-        idToken: result.idToken,
+        googleId: id,
+        email,
+        fullname: name,
+        profilePicture: photo,
       })
     ).unwrap();
+
+    console.log('✅ Google Login Successful');
   };
 
   const handleApplePress = async () => {

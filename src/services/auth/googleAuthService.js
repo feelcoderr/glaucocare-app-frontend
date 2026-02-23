@@ -1,8 +1,7 @@
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 GoogleSignin.configure({
-  webClientId:
-    '762154220704-q6cm8l53seatd93ahd66dq632f8p999q.apps.googleusercontent.com',
+  webClientId: '762154220704-q6cm8l53seatd93ahd66dq632f8p999q.apps.googleusercontent.com',
   offlineAccess: true,
 });
 

@@ -50,7 +50,7 @@ const BlogDetailScreen = ({ route, navigation }) => {
     try {
       await Share.share({
         message: `Check out this article: ${selectedBlog?.title || ''}`,
-        url: `https://glaucocare.in/blog/${selectedBlog?.slug || ''}`,
+        url: `https://play.google.com/store/apps/details?id=com.glaucocare.glaucocare`,
       });
     } catch (error) {
       console.error('Share error:', error);
@@ -122,10 +122,6 @@ const BlogDetailScreen = ({ route, navigation }) => {
             <View style={styles.dateShareContainer}>
               <Ionicons name="calendar-outline" size={14} color={colors.textSecondary} />
               <Text style={styles.dateText}>{formatDate(selectedBlog.publishedAt)}</Text>
-              <TouchableOpacity style={styles.shareIconButton} onPress={handleShare}>
-                <Ionicons name="share-outline" size={16} color={colors.primaryDark} />
-                <Text style={styles.shareText}>Share</Text>
-              </TouchableOpacity>
             </View>
           </View>
 

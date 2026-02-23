@@ -47,22 +47,22 @@ const AssessmentHistoryScreen = ({ navigation }) => {
   const getRiskColor = (riskLevel) => {
     switch (riskLevel) {
       case 'high':
-        return '#EF4444';
+        return '#2980B9'; // calm blue, not red
       case 'moderate':
-        return '#F59E0B';
+        return '#27AE60';
       default:
-        return '#10B981';
+        return '#1E8449';
     }
   };
 
   const getRiskBgColor = (riskLevel) => {
     switch (riskLevel) {
       case 'high':
-        return '#FEE2E2';
+        return '#EBF5FB'; // calm blue background, not red
       case 'moderate':
-        return '#FEF3C7';
+        return '#EAFAF1';
       default:
-        return '#D1FAE5';
+        return '#EAFAF1';
     }
   };
 
@@ -84,29 +84,12 @@ const AssessmentHistoryScreen = ({ navigation }) => {
         </View>
         <View style={[styles.riskBadge, { backgroundColor: getRiskBgColor(assessment.riskLevel) }]}>
           <Text style={[styles.riskBadgeText, { color: getRiskColor(assessment.riskLevel) }]}>
-            {assessment.riskLevel.toUpperCase()}
+            {assessment.riskLevel === 'high'
+              ? 'DISCUSS WITH DOCTOR'
+              : assessment.riskLevel === 'moderate'
+                ? 'FEW POINTS TO NOTE'
+                : 'GOOD AWARENESS'}
           </Text>
-        </View>
-      </View>
-
-      <View style={styles.cardContent}>
-        <View style={styles.scoreRow}>
-          <Text style={styles.scoreLabel}>Risk Score:</Text>
-          <Text style={[styles.scoreValue, { color: getRiskColor(assessment.riskLevel) }]}>
-            {assessment.riskScore}/18
-          </Text>
-        </View>
-
-        <View style={styles.progressBarContainer}>
-          <View
-            style={[
-              styles.progressBar,
-              {
-                width: `${(assessment.riskScore / 18) * 100}%`,
-                backgroundColor: getRiskColor(assessment.riskLevel),
-              },
-            ]}
-          />
         </View>
       </View>
     </TouchableOpacity>
