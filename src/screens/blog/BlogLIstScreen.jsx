@@ -44,7 +44,9 @@ const BlogListScreen = ({ navigation }) => {
       category: activeCategory !== 'All' ? activeCategory : '',
       search: searchQuery,
     };
+
     dispatch(fetchBlogs(params));
+    console.log(blogs);
   };
 
   const onRefresh = async () => {

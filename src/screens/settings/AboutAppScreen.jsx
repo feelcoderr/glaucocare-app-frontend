@@ -188,7 +188,7 @@ const AboutAppScreen = ({ navigation }) => {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Developed By</Text>
           <Text style={styles.developerText}>{appInfo.developer}</Text>
-          <Text style={styles.copyrightText}>© 2025 GlaucoCare. All rights reserved.</Text>
+          <Text style={styles.copyrightText}>© 2026 GlaucoCare. All rights reserved.</Text>
         </View>
 
         <View style={{ height: 40 }} />

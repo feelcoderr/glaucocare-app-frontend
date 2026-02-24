@@ -8,14 +8,26 @@ GoogleSignin.configure({
 export const handleGoogleSignIn = async () => {
   try {
     await GoogleSignin.hasPlayServices();
-    const userInfo = await GoogleSignin.signIn();
 
-    const { idToken } = await GoogleSignin.getTokens();
+    // ✅ FIXED: The response structure has changed in v16+
+    const response = await GoogleSignin.signIn();
+
+    // The user data is now in response.data, not response.user
+    const { idToken } = response.data || {};
+    const user = response.data?.user;
+
+    // Handle case where data might be undefined
+    if (!user || !idToken) {
+      return {
+        success: false,
+        error: 'Failed to get user information from Google',
+      };
+    }
 
     return {
       success: true,
       idToken,
-      user: userInfo.user,
+      user, // This is now the correct user object
     };
   } catch (error) {
     console.log('Google Sign-In Error:', error);

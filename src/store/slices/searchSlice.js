@@ -1,21 +1,16 @@
 // FILE: src/store/slices/searchSlice.js
-// Search Redux Slice
-// ============================================================================
-
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { searchApi } from '../../services/api/searchApi';
 
-// Async Thunks
+// Async thunks
 export const performSearch = createAsyncThunk(
   'search/performSearch',
-  async ({ query, category, limit }, { rejectWithValue }) => {
+  async ({ query, category = null, limit = 5 }, { rejectWithValue }) => {
     try {
       const response = await searchApi.globalSearch(query, category, limit);
-      // Save search query
-      await searchApi.saveSearch(query);
-      return response.data;
+      return { query, results: response.data };
     } catch (error) {
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(error.response?.data?.message || 'Search failed');
     }
   }
 );
@@ -27,7 +22,7 @@ export const fetchRecentSearches = createAsyncThunk(
       const response = await searchApi.getRecentSearches();
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(error.response?.data?.message || 'Failed to fetch recent searches');
     }
   }
 );
@@ -39,7 +34,7 @@ export const fetchPopularSearches = createAsyncThunk(
       const response = await searchApi.getPopularSearches();
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(error.response?.data?.message || 'Failed to fetch popular searches');
     }
   }
 );
@@ -49,76 +44,75 @@ export const clearRecentSearches = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       await searchApi.clearRecentSearches();
-      return null;
+      return true;
     } catch (error) {
-      return rejectWithValue(error.response?.data || error.message);
+      return rejectWithValue(error.response?.data?.message || 'Failed to clear searches');
     }
   }
 );
 
-const initialState = {
-  query: '',
-  results: {
-    blogs: { count: 0, items: [] },
-    events: { count: 0, items: [] },
-  },
-  recentSearches: [],
-  popularSearches: [],
-  isLoading: false,
-  error: null,
-};
-
+// Slice
 const searchSlice = createSlice({
   name: 'search',
-  initialState,
+  initialState: {
+    query: '',
+    results: {
+      doctors: { items: [], count: 0 },
+      blogs: { items: [], count: 0 },
+      events: { items: [], count: 0 },
+      exercises: { items: [], count: 0 },
+      totalResults: 0,
+    },
+    recentSearches: [],
+    popularSearches: [],
+    isLoading: false,
+    error: null,
+  },
   reducers: {
     setQuery: (state, action) => {
       state.query = action.payload;
     },
     clearResults: (state) => {
-      state.results = {
-        blogs: { count: 0, items: [] },
-        events: { count: 0, items: [] },
-      };
       state.query = '';
-    },
-    clearError: (state) => {
-      state.error = null;
+      state.results = {
+        doctors: { items: [], count: 0 },
+        blogs: { items: [], count: 0 },
+        events: { items: [], count: 0 },
+        exercises: { items: [], count: 0 },
+        totalResults: 0,
+      };
     },
   },
   extraReducers: (builder) => {
-    // Perform Search
     builder
+      // Perform Search
       .addCase(performSearch.pending, (state) => {
         state.isLoading = true;
         state.error = null;
       })
       .addCase(performSearch.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.results = action.payload.results;
         state.query = action.payload.query;
+        state.results = action.payload.results;
       })
       .addCase(performSearch.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload?.message || 'Search failed';
+        state.error = action.payload;
+      })
+      // Fetch Recent Searches
+      .addCase(fetchRecentSearches.fulfilled, (state, action) => {
+        state.recentSearches = action.payload;
+      })
+      // Fetch Popular Searches
+      .addCase(fetchPopularSearches.fulfilled, (state, action) => {
+        state.popularSearches = action.payload;
+      })
+      // Clear Recent Searches
+      .addCase(clearRecentSearches.fulfilled, (state) => {
+        state.recentSearches = [];
       });
-
-    // Fetch Recent Searches
-    builder.addCase(fetchRecentSearches.fulfilled, (state, action) => {
-      state.recentSearches = action.payload;
-    });
-
-    // Fetch Popular Searches
-    builder.addCase(fetchPopularSearches.fulfilled, (state, action) => {
-      state.popularSearches = action.payload;
-    });
-
-    // Clear Recent Searches
-    builder.addCase(clearRecentSearches.fulfilled, (state) => {
-      state.recentSearches = [];
-    });
   },
 });
 
-export const { setQuery, clearResults, clearError } = searchSlice.actions;
+export const { setQuery, clearResults } = searchSlice.actions;
 export default searchSlice.reducer;

@@ -62,6 +62,12 @@
           "iCloudContainerEnvironment": "Production"
         }
       ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.YOUR_IOS_CLIENT_ID_HERE"
+        }
+      ],
       "expo-local-authentication",
       "expo-font",
       "expo-web-browser"

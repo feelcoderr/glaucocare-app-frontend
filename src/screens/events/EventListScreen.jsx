@@ -30,6 +30,7 @@ const EventListScreen = ({ navigation }) => {
 
   useEffect(() => {
     dispatch(fetchEvents({ ...filters, upcoming: true }));
+    console.log(events);
   }, [filters]);
 
   const handleSearch = () => {
