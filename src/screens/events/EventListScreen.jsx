@@ -29,7 +29,7 @@ const EventListScreen = ({ navigation }) => {
   const filterOptions = ['All', 'Recent', 'Location', 'Registered'];
 
   useEffect(() => {
-    dispatch(fetchEvents({ ...filters, upcoming: true }));
+    dispatch(fetchEvents({ ...filters }));
     console.log(events);
   }, [filters]);
 

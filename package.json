@@ -83,5 +83,9 @@
     "tailwindcss": "^3.4.0"
   },
   "private": true,
-  "overrides": {}
+  "overrides": {
+    "react-native-calendars": {
+      "react-native-safe-area-context": "5.6.2"
+    }
+  }
 }

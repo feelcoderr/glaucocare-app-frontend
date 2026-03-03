@@ -21,10 +21,21 @@
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
-      }
+      },
+      "ios": {
+        "buildConfiguration": "Release",
+        "credentialsSource": "remote"
+      },
+      "channel": "production"
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "appleId": "heli.desai.glaucocare@gmail.com",
+        "ascAppId": "6759679475",
+        "appleTeamId": "85ZUJVV696"
+      }
+    }
   }
 }

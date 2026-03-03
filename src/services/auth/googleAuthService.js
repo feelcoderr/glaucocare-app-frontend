@@ -1,7 +1,9 @@
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
+// Configure Google Sign-In (call this ONCE when app starts)
 GoogleSignin.configure({
-  webClientId: '762154220704-q6cm8l53seatd93ahd66dq632f8p999q.apps.googleusercontent.com',
+  webClientId: '762154220704-q6cm8l53seatd93ahd66dq632f8p999q.apps.googleusercontent.com', // Web client ID
+  iosClientId: '762154220704-dvg2961e6i6kjca2vrf79hp1q3nkh0s9.apps.googleusercontent.com', // iOS client ID
   offlineAccess: true,
 });
 
@@ -9,14 +11,12 @@ export const handleGoogleSignIn = async () => {
   try {
     await GoogleSignin.hasPlayServices();
 
-    // ✅ FIXED: The response structure has changed in v16+
     const response = await GoogleSignin.signIn();
 
-    // The user data is now in response.data, not response.user
+    // Extract data from response
     const { idToken } = response.data || {};
     const user = response.data?.user;
 
-    // Handle case where data might be undefined
     if (!user || !idToken) {
       return {
         success: false,
@@ -27,7 +27,7 @@ export const handleGoogleSignIn = async () => {
     return {
       success: true,
       idToken,
-      user, // This is now the correct user object
+      user,
     };
   } catch (error) {
     console.log('Google Sign-In Error:', error);

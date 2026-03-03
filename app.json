@@ -6,10 +6,10 @@
     "owner": "feelcoder",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/images/Logo-icon.png",
+    "icon": "./src/assets/images/Logo-icon-1024.png",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./src/assets/images/Logo-icon.png",
+      "image": "./src/assets/images/Logo-icon-1024.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -17,13 +17,16 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
+      "buildNumber": "1",
       "infoPlist": {
         "NSCameraUsageDescription": "This app needs access to camera to capture profile photo and capture documents photos.",
         "NSPhotoLibraryUsageDescription": "This app needs access to photo library to select medical documents.",
+        "NSUserNotificationsUsageDescription": "This app needs permission to send you medication reminders and important health notifications.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "bundleIdentifier": "com.glaucocare.glaucocare"
+      "bundleIdentifier": "com.glaucocare.glaucocare",
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {
@@ -48,7 +51,16 @@
     },
     "plugins": [
       "expo-camera",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "icon": "./src/assets/images/Logo-icon.png",
+          "color": "#ffffff",
+          "sounds": [],
+          "iosDisplayInForeground": true,
+          "mode": "production"
+        }
+      ],
       [
         "expo-image-picker",
         {
@@ -65,13 +77,18 @@
       [
         "@react-native-google-signin/google-signin",
         {
-          "iosUrlScheme": "com.googleusercontent.apps.YOUR_IOS_CLIENT_ID_HERE"
+          "iosUrlScheme": "com.googleusercontent.apps.762154220704-dvg2961e6i6kjca2vrf79hp1q3nkh0s9"
         }
       ],
       "expo-local-authentication",
       "expo-font",
       "expo-web-browser"
     ],
+    "notification": {
+      "icon": "./src/assets/images/Logo-icon.png",
+      "color": "#ffffff",
+      "iosDisplayInForeground": true
+    },
     "extra": {
       "eas": {
         "projectId": "c6735223-ee6a-4651-ba98-b234173c1c77"

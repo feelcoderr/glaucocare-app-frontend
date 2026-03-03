@@ -54,6 +54,17 @@ const DashboardScreen = ({ navigation }) => {
   const onRefresh = async () => {
     setRefreshing(true);
     await dispatch(fetchDashboard());
+    console.log(
+      'Dashboard data refreshed',
+      user,
+      nextMedicationReminders,
+      statistics,
+      recentDoctors,
+      upcomingEvents,
+      featuredBlogs,
+      infoCard,
+      isLoading
+    );
     setRefreshing(false);
   };
 
